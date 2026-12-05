@@ -80,9 +80,10 @@ python3 -m unittest discover -s tests/full-agent-v032             # Demo 3 basel
 python3 -m unittest discover -s harness/tests                     # local harness
 ```
 
-Expected: `Ran 1006 tests`, then `Ran 492 tests ... OK`, then `Ran 80 tests ... OK`.
-In the first suite, 4 tests that compare GCC's error wording fail on macOS, which
-uses clang. **TODO:** confirm the first suite on the Linux host.
+Expected on the Linux host: `Ran 1006 tests ... OK (skipped=9)` (checked 5 December
+on the EC2 host above), then `Ran 492 tests ... OK`, then `Ran 80 tests ... OK`. On
+macOS, 4 tests in the first suite fail because they expect GCC's error wording and
+macOS compiles with clang.
 
 ### E2: three passes over the 11 local cases (about 2 h 10 min per pass)
 

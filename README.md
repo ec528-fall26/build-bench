@@ -7,6 +7,18 @@
 **Project:** An LLM agent that repairs Debian source packages whose builds fail
 when moving between CPU architectures.
 
+## Final demo: submitted agent
+
+**For the final demo, use the agent we submitted to the Build-Bench Challenge:
+`buildbench-starter-kit-0.1.0-rc.5/agents/full-agent/`, version 0.6.0-rc.9.**
+It repaired 122 of 200 cases in the official final evaluation (7th overall) and
+10 of 10 local cases in each of three passes.
+
+Claims, setup, commands and expected results: **[docs/artifact.md](docs/artifact.md)**.
+
+The section below describes Demo 3, which used the earlier 0.3.2 agent as the
+baseline; that agent is kept in `agents/full-agent-v032/`.
+
 ## Demo 3: selected agent
 
 **For this demo, use the refactored 0.3.2 agent in

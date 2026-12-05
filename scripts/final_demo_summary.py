@@ -56,8 +56,12 @@ def cell(row: dict | None) -> str:
 
 
 def main(argv: list[str]) -> int:
-    args = [a for a in argv if not a.startswith("--")]
-    root = Path(args[0]).expanduser() if args else Path.home() / "final-demo-runs"
+    import argparse
+    parser = argparse.ArgumentParser(description="Summarise the final-demo passes.")
+    parser.add_argument("root", nargs="?", type=Path, default=Path.home() / "final-demo-runs")
+    parser.add_argument("--json", type=Path, help="also write the per-case records here")
+    options = parser.parse_args(argv)
+    root = options.root.expanduser()
     runs = load(root)
     if not runs:
         print(f"No records under {root}")
@@ -82,8 +86,8 @@ def main(argv: list[str]) -> int:
               f"model plus a baseline recipe; html-xml-utils "
               f"{'passed' if rows.get('html-xml-utils', {}).get('repaired') else 'not passed/not run'}")
     print("* unmodified source also builds in the local validator; not counted as a repair")
-    if "--json" in argv:
-        target = Path(argv[argv.index("--json") + 1])
+    if options.json:
+        target = options.json.expanduser()
         target.write_text(json.dumps({p: {c: {k: r.get(k) for k in (
             "repaired", "termination_reason", "wall_seconds", "turns", "attempts", "agent_termination",
             "agent_message", "edits_applied", "edits_proposed")} | {"made_by": how(r)} for c, r in runs[p].items()}

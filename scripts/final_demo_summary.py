@@ -47,12 +47,17 @@ def how(row: dict) -> str:
     return "model"
 
 
+def count(value):
+    """The records keep one entry per model turn (or attempt); show how many."""
+    return len(value) if isinstance(value, list) else value
+
+
 def cell(row: dict | None) -> str:
     if row is None:
         return "-"
     if not row.get("repaired"):
         return f"FAIL {row.get('termination_reason', '?')}"
-    return f"OK {row.get('wall_seconds', 0):.0f}s {how(row)} t={row.get('turns', '?')}"
+    return f"OK {row.get('wall_seconds', 0):.0f}s {how(row)} t={count(row.get('turns', '?'))}"
 
 
 def main(argv: list[str]) -> int:
@@ -90,7 +95,8 @@ def main(argv: list[str]) -> int:
         target = options.json.expanduser()
         target.write_text(json.dumps({p: {c: {k: r.get(k) for k in (
             "repaired", "termination_reason", "wall_seconds", "turns", "attempts", "agent_termination",
-            "agent_message", "edits_applied", "edits_proposed")} | {"made_by": how(r)} for c, r in runs[p].items()}
+            "agent_message", "edits_applied", "edits_proposed")} | {"made_by": how(r), "turns": count(r.get("turns")), "attempts": count(r.get("attempts"))}
+            for c, r in runs[p].items()}
             for p in passes}, indent=2) + "\n", encoding="utf-8")
         print(f"wrote {target}")
     return 0

@@ -1,0 +1,27 @@
+commit 098dfb3e5a9d06d44a3926561b8c9e73c413ea1b
+  version: "0.6.0-rc.9"
+started 2026-12-05T07:44:46Z on ip-172-31-79-94
+commit 098dfb3e5a9d06d44a3926561b8c9e73c413ea1b
+  version: "0.6.0-rc.9"
+started 2026-12-05T09:55:11Z on ip-172-31-79-94
+commit 098dfb3e5a9d06d44a3926561b8c9e73c413ea1b
+  version: "0.6.0-rc.9"
+started 2026-12-05T12:05:52Z on ip-172-31-79-94
+
+case                pass-1                        pass-2                        pass-3                        
+rcran               OK 107s model t=3             OK 107s model t=4             OK 105s model t=4             
+libunwind           OK 191s recipe t=0            OK 192s recipe t=0            OK 191s recipe t=0            
+rust-subversion     OK 234s model t=12            OK 271s model t=17            OK 274s model t=27            
+html-xml-utils *    OK 108s recipe t=0            OK 106s recipe t=0            OK 109s recipe t=0            
+ectrans             OK 208s recipe t=0            OK 208s recipe t=0            OK 208s recipe t=0            
+pybigwig            OK 568s model t=5             OK 570s model t=4             OK 574s model t=5             
+libmceliece         OK 94s recipe t=0             OK 94s recipe t=0             OK 95s recipe t=0             
+libbpp-core         OK 2131s recipe t=0           OK 2102s recipe t=0           OK 2147s recipe t=0           
+libbpp-qt           OK 769s recipe t=0            OK 776s recipe t=0            OK 775s recipe t=0            
+python-intbitset    OK 958s recipe t=0            OK 955s recipe t=0            OK 966s recipe t=0            
+libevtx             OK 2455s model t=2            OK 2459s model t=2            OK 2471s model t=2            
+
+pass-1: 10/10 repaired (excluding html-xml-utils*): 6 by a recipe the controller applied before any model turn, 4 by the model, 0 by the model plus a baseline recipe; html-xml-utils passed
+pass-2: 10/10 repaired (excluding html-xml-utils*): 6 by a recipe the controller applied before any model turn, 4 by the model, 0 by the model plus a baseline recipe; html-xml-utils passed
+pass-3: 10/10 repaired (excluding html-xml-utils*): 6 by a recipe the controller applied before any model turn, 4 by the model, 0 by the model plus a baseline recipe; html-xml-utils passed
+* unmodified source also builds in the local validator; not counted as a repair

@@ -1,4 +1,62 @@
-# Design Document — Demo 3
+# Final demo design document
+
+**Submission** · `final-demo` · `full-agent` 0.6.0-rc.9 · Updated 8 December 2026
+
+## What changed after Demo 3
+
+Demo 3’s 0.3.2 agent used architecture-specific hints to guide the model toward an edit. In rc.9 the controller can make the edit before the first model turn. It ranks recipes against the organizer’s failure log and automatically applies only selected recipes whose signatures identify a specific cause. For example, a matching Debian symbols-file failure can trigger the symbols-tag recipe. The edit goes through the ordinary edit path and a static check. When the check accepts it, the controller stops, preventing a later model turn from undoing the repair. [Submitted implementation and design rationale](../buildbench-starter-kit-0.1.0-rc.5/agents/full-agent/README.md)
+
+When a signature is ambiguous or a recipe declines to apply, the model can inspect package source, invoke a recipe, or write its own edit. The submitted configuration disables iterative builds and compiler-backed syntax checks. In the local evaluation, the harness supplies the organizer’s original failure log and runs the frozen validator on the edited source. The validator’s build result determines success. [Final run script](../scripts/final_demo_runs.sh)
+
+## Official final evaluation
+
+The organizers evaluated rc.9 on **200 hidden cases** with `gpt-6.1-sol`. The submission repaired **122 (61%)**, earned **254/482 weighted points**, and ranked **7th overall**. It passed 59/74 easy, 60/111 medium and 3/15 hard cases. The report classifies the remaining cases as 52 failed, nine `no_fix` and 17 `agent_error`. The latter recorded an incomplete model-session audit. All 200 cases remain in the denominator. [Official case-level report](evidence/buildbench-my-final-report.json)
+
+On the separate 111-case public Development Validation set, rc.5 passed 53 and rc.9 passed 60. The team used rc.5 failures to develop rc.9 recipes, so that comparison measures progress on known development cases. [Evaluation identifiers and provenance](artifact.md#claims)
+
+## Local repair results
+
+The December 5 campaign evaluated eleven packages three times. On December 7–8 the team repeated all three passes on a fresh EC2 ARM64 host using the same frozen inputs and the local Bedrock model, `openai.gpt-oss-120b-1:0`. **Each campaign recorded 30/30 repairs and 33/33 successful validator builds.** The extra three builds belong to `html-xml-utils`, whose unchanged source already succeeds.
+
+Each cell below gives successful repairs across three passes. The Demo 3 column counts its three refactored-agent campaigns. Its separate unrefactored sweep repaired five packages. Demo 3 generated a fresh baseline log for each case, while rc.9 received the organizer’s log. Changes in inputs and host resources limit comparisons between versions. [Demo 3 case records](#31-accumulated-case-results) · [Original rc.9 records](evidence/final-demo/rc9-three-passes.json) · [Fresh rc.9 records](evidence/final-demo/rc9-fresh-reproduction.json)
+
+| Package | Demo 3 | rc.9 original | rc.9 fresh | rc.9 repair mechanism |
+| --- | ---: | ---: | ---: | --- |
+| ectrans | 0/3 | 3/3 | 3/3 | Controller recipe |
+| libbpp-core | 0/3 | 3/3 | 3/3 | Controller recipe |
+| libbpp-qt | 3/3 | 3/3 | 3/3 | Controller recipe |
+| libevtx | 0/3 | 3/3 | 3/3 | Model invoked recipe |
+| libmceliece | 0/3 | 3/3 | 3/3 | Controller recipe |
+| libunwind | 3/3 | 3/3 | 3/3 | Controller recipe |
+| pybigwig | 0/3 | 3/3 | 3/3 | Model invoked recipe |
+| python-intbitset | 0/3 | 3/3 | 3/3 | Controller recipe |
+| rcran | 3/3 | 3/3 | 3/3 | Model wrote edit |
+| rust-subversion | 1/3 | 3/3 | 3/3 | Model wrote edit |
+
+Six countable cases per pass finished before the first model turn. Four involved the model. The fresh execution log records zero builds inside the repair loop across all 33 runs. These packages informed recipe development, so the repeats measure reliability on known failures. [Execution log](evidence/final-demo/final-demo.log)
+
+| Metric across the ten eligible packages | Dec 5 | Dec 7–8 |
+| --- | ---: | ---: |
+| Mean of per-pass median wall times, including validation (s) | 415.00 | 424.85 |
+| Mean edit attempts per case | 1.033 | 1.000 |
+| Mean total model turns per pass | 29.00 | 24.33 |
+
+## Tests and reproduction
+
+On December 7 the team ran E1 on Ubuntu 24.04.5 ARM64 with Python 3.12.3 and the organizer logs configured. Four rc.9 tests require an external recorded-run evidence directory and were skipped. [Verified environment](evidence/final-demo/environment.txt) · [E1 commands and observations](artifact.md#experiments)
+
+| Suite | Discovered | Passed | Skipped | Failures or errors |
+| --- | ---: | ---: | ---: | ---: |
+| Submitted rc.9 agent | 1,006 | 1,002 | 4 | 0 |
+| Demo 3 agent | 492 | 492 | 0 | 0 |
+| Harness | 80 | 80 | 0 | 0 |
+| **Total** | **1,578** | **1,574** | **4** | **0** |
+
+To repeat E2, follow the artifact setup to verify both validator bundles, prepare the organizer logs, register QEMU 10.2.3 and configure model access. Run the three passes with `scripts/final_demo_runs.sh`, then inspect `python3 scripts/final_demo_summary.py`. Check that each pass has eleven completed cases and ten countable repairs. The fresh campaign took about 6 h 44 min. The repository includes both campaigns’ case records for inspection without a build host. [Fresh-host setup](artifact.md#setup) · [E2 commands and expected results](artifact.md#experiments)
+
+## Demo 3 archive
+
+The following sections preserve the November milestone, including its experiment settings and reproduction commands. Use the December instructions above for the submitted rc.9 agent.
 
 **Team:** Anthony Capraru, Austin Li, Joonseo Moon, Juliette Jacques, Owen Zhang
 

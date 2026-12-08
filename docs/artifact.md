@@ -222,6 +222,31 @@ nohup bash -c 'for p in 1 2 3; do scripts/final_demo_runs.sh $p; done' > ~/final
 python3 scripts/final_demo_summary.py          # any time; records under ~/final-demo-runs/
 ```
 
+**Monitoring progress.** The experiment runs in the background
+and continues after disconnecting from SSH, provided the EC2 instance
+remains running. Reconnect at any time to check progress:
+
+```bash
+cd "$HOME/build-bench-final-demo"
+
+# Summarize completed cases and repair outcomes
+python3 scripts/final_demo_summary.py
+
+# Show the latest output and most recently started case
+tail -n 30 "$HOME/final-demo.log"
+
+# Stream the experiment log in real time
+tail -f "$HOME/final-demo.log"
+```
+
+Press Ctrl+C to exit the live log viewer without stopping the
+background experiment. The summary reports completed cases only;
+a partial pass is not a final result.
+
+The experiment is complete when the log reports `done pass-3`.
+Check the final summary to confirm that all cases were recorded.
+Do not stop or terminate the EC2 instance while experiments are running.
+
 `final_demo_runs.sh` runs the submitted configuration: no builds inside the repair
 loop, the organizers' failure log as input, and one validator build of the repaired
 source per case. Expected summary, as in `docs/evidence/final-demo/rc9-three-passes.txt`:

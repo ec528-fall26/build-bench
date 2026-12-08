@@ -1,0 +1,33 @@
+Commit: ed6bc5a1bc61eb530b60541d8fc34761e32181d2
+Recorded: Tue Dec  8 12:30:11 UTC 2026
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+aarch64
+Python 3.12.3
+Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+Name: zstandard
+Version: 0.25.0
+Summary: Zstandard bindings for Python
+Home-page: 
+Author: 
+Author-email: Gregory Szorc <gregory.szorc@gmail.com>
+License: 
+Location: /home/ubuntu/.local/lib/python3.12/site-packages
+Requires: 
+Required-by: 
+enabled
+interpreter /usr/bin/qemu-x86_64
+flags: POCF
+Case records:
+33

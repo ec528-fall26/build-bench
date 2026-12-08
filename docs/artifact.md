@@ -1,7 +1,7 @@
 # Artifact: Build-Bench full agent 0.6.0-rc.9 (final demo)
 
-> Setup and E1 verified on a fresh EC2 instance on 7 December 2026.
-> E2 fresh-instance reproduction is pending.
+> Setup, E1 and E2 verified on a fresh EC2 instance on 7–8 December 2026.
+> All 30 countable repairs reproduced successfully across three passes.
 
 The artifact is the agent our team submitted to the Build-Bench Challenge:
 `buildbench-starter-kit-0.1.0-rc.5/agents/full-agent/`, version **0.6.0-rc.9**
@@ -26,6 +26,12 @@ Its results and run guide are in `docs/design-document.md` (the Demo 3 design do
 
 **Machine:** AWS EC2 `m7g.xlarge` (ARM64, 4 vCPU, 16 GiB), 80 GiB gp3, Ubuntu
 Server 24.04 LTS (64-bit Arm), `us-east-1`. x86_64-target cases are built under QEMU.
+
+**Verified environment:** Ubuntu 24.04.5 LTS (ARM64), Python 3.12.3,
+Docker 29.1.3, zstandard 0.25.0, and the pinned QEMU configuration below.
+The fresh-instance experiments used repository commit
+`ed6bc5a1bc61eb530b60541d8fc34761e32181d2`.
+Subsequent artifact documentation changes do not alter the submitted agent.
 
 **Model access:** an Amazon Bedrock short-term API key in `us-east-1` that can call
 `openai.gpt-oss-120b-1:0`. The key is read from `BB_MODEL_API_KEY` and is never
@@ -265,6 +271,57 @@ before any model turn, 4 by the model, ...
 Tolerance: rcran and rust-subversion depend on the model, so a rerun may differ on
 those two cases. The other eight are deterministic.
 
+### Fresh-instance reproduction (7–8 December 2026)
+
+E2 was repeated on a newly provisioned EC2 m7g.xlarge instance,
+following the setup instructions above. All three passes completed
+successfully in approximately 6 hours 44 minutes.
+
+All 33 validator runs passed, including the three html-xml-utils
+runs excluded from the repair count. The submitted agent reproduced
+30/30 countable repairs, with six controller-applied repairs and
+four model-assisted repairs in every pass.
+
+| Metric | Original rc.9 | Fresh reproduction |
+| --- | ---: | ---: |
+| Countable repairs | 30/30 | 30/30 |
+| Controller repairs per pass | 6 | 6 |
+| Model-assisted repairs per pass | 4 | 4 |
+| Mean of per-pass median case runtimes (s) | 415.00 | 424.85 |
+| Mean edit attempts per case | 1.033 | 1.000 |
+| Mean model turns per pass | 29.00 | 24.33 |
+
+Runtime includes the external validation build. All performance
+metrics exclude html-xml-utils. Runtime is calculated as the mean
+of the three per-pass medians; edit attempts are averaged across
+countable cases, and model turns are summed per pass and then averaged.
+
+The reproduced runtime metric differed by approximately 2.37%
+from the original result. Model turns and edit attempts varied,
+but the repair outcomes and controller/model repair counts matched
+in every pass.
+
+The execution log confirms zero builds inside the repair loop
+across all 33 runs. Only the external validator performs the build.
+
+**Reproduction evidence:**
+
+- `docs/evidence/final-demo/rc9-fresh-reproduction.json`:
+  structured per-case results for all three passes.
+- `docs/evidence/final-demo/rc9-fresh-reproduction.txt`:
+  human-readable repair summary.
+- `docs/evidence/final-demo/final-demo.log`:
+  complete experimental execution log.
+- `docs/evidence/final-demo/environment.txt`:
+  tested software versions, repository commit and environment.
+
+The original December 5 experimental records are retained separately
+in `rc9-three-passes.json` and `rc9-three-passes.txt`.
+
+The fresh-instance evidence verifies repair outcomes, repair
+mechanisms, runtime, edit attempts and model turns. Byte-for-byte
+patch identity was not independently checked in this reproduction.
+
 ## Limitations
 
 - **C1 uses known cases.** The recipes were written from these 11 cases, so C1
@@ -290,5 +347,8 @@ those two cases. The other eight are deterministic.
   logs, QEMU registration, and E1 were verified on a fresh Ubuntu 24.04
   ARM64 instance.
 
-- **TODO:** complete E2 on the fresh instance and compare the reproduced
-  results with the recorded three-pass results.
+- **E2 fresh-instance verification.** All three passes reproduced
+  the original 10/10 countable repair result, with zero builds inside
+  the repair loop. Runtime and model interaction counts may vary
+  between runs. These results establish repeatability on the known
+  local cases, not generalization to unseen packages.

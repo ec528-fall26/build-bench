@@ -1,0 +1,103 @@
+nohup: ignoring input
+=== 00:56:17 pass-1 rcran
+rcran: REPAIRED (build_succeeded), 1/1 edits applied, 112.4s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 5 model turns
+=== 00:58:10 pass-1 libunwind
+libunwind: REPAIRED (build_succeeded), 1/1 edits applied, 196.4s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 01:01:26 pass-1 rust-subversion
+rust-subversion: REPAIRED (build_succeeded), 9/9 edits applied, 261.7s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 12 model turns
+=== 01:05:48 pass-1 html-xml-utils
+html-xml-utils: REPAIRED (build_succeeded), 1/1 edits applied, 116.9s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 01:07:45 pass-1 ectrans
+ectrans: REPAIRED (build_succeeded), 1/1 edits applied, 217.3s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 01:11:23 pass-1 pybigwig
+pybigwig: REPAIRED (build_succeeded), 2/2 edits applied, 605.2s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 5 model turns
+=== 01:21:28 pass-1 libmceliece
+libmceliece: REPAIRED (build_succeeded), 1/1 edits applied, 99.3s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 01:23:08 pass-1 libbpp-core
+libbpp-core: REPAIRED (build_succeeded), 12/12 edits applied, 2255.0s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 02:00:43 pass-1 libbpp-qt
+libbpp-qt: REPAIRED (build_succeeded), 2/2 edits applied, 795.3s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 02:13:58 pass-1 python-intbitset
+python-intbitset: REPAIRED (build_succeeded), 1/1 edits applied, 971.3s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 02:30:10 pass-1 libevtx
+libevtx: REPAIRED (build_succeeded), 1/1 edits applied, 2515.2s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 2 model turns
+=== 03:12:05 done pass-1
+=== 03:12:05 pass-2 rcran
+rcran: REPAIRED (build_succeeded), 1/1 edits applied, 109.5s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 4 model turns
+=== 03:13:55 pass-2 libunwind
+libunwind: REPAIRED (build_succeeded), 1/1 edits applied, 194.1s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 03:17:09 pass-2 rust-subversion
+rust-subversion: REPAIRED (build_succeeded), 9/9 edits applied, 247.4s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 12 model turns
+=== 03:21:16 pass-2 html-xml-utils
+html-xml-utils: REPAIRED (build_succeeded), 1/1 edits applied, 112.5s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 03:23:09 pass-2 ectrans
+ectrans: REPAIRED (build_succeeded), 1/1 edits applied, 209.1s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 03:26:38 pass-2 pybigwig
+pybigwig: REPAIRED (build_succeeded), 2/2 edits applied, 586.8s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 5 model turns
+=== 03:36:25 pass-2 libmceliece
+libmceliece: REPAIRED (build_succeeded), 1/1 edits applied, 97.0s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 03:38:02 pass-2 libbpp-core
+libbpp-core: REPAIRED (build_succeeded), 12/12 edits applied, 2181.9s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 04:14:24 pass-2 libbpp-qt
+libbpp-qt: REPAIRED (build_succeeded), 2/2 edits applied, 787.8s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 04:27:32 pass-2 python-intbitset
+python-intbitset: REPAIRED (build_succeeded), 1/1 edits applied, 972.3s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 04:43:45 pass-2 libevtx
+libevtx: REPAIRED (build_succeeded), 1/1 edits applied, 2512.3s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 2 model turns
+=== 05:25:37 done pass-2
+=== 05:25:37 pass-3 rcran
+rcran: REPAIRED (build_succeeded), 1/1 edits applied, 107.1s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 4 model turns
+=== 05:27:25 pass-3 libunwind
+libunwind: REPAIRED (build_succeeded), 1/1 edits applied, 193.1s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 05:30:38 pass-3 rust-subversion
+rust-subversion: REPAIRED (build_succeeded), 9/9 edits applied, 249.3s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 14 model turns
+=== 05:34:47 pass-3 html-xml-utils
+html-xml-utils: REPAIRED (build_succeeded), 1/1 edits applied, 111.3s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 05:36:39 pass-3 ectrans
+ectrans: REPAIRED (build_succeeded), 1/1 edits applied, 210.9s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 05:40:10 pass-3 pybigwig
+pybigwig: REPAIRED (build_succeeded), 2/2 edits applied, 598.7s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 5 model turns
+=== 05:50:09 pass-3 libmceliece
+libmceliece: REPAIRED (build_succeeded), 1/1 edits applied, 97.9s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 05:51:47 pass-3 libbpp-core
+libbpp-core: REPAIRED (build_succeeded), 12/12 edits applied, 2188.7s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 06:28:16 pass-3 libbpp-qt
+libbpp-qt: REPAIRED (build_succeeded), 2/2 edits applied, 783.6s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 06:41:19 pass-3 python-intbitset
+python-intbitset: REPAIRED (build_succeeded), 1/1 edits applied, 1010.9s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 0 model turns
+=== 06:58:10 pass-3 libevtx
+libevtx: REPAIRED (build_succeeded), 1/1 edits applied, 2546.9s
+  agent stopped: model_stop; 1 attempts, 0 loop builds, 3 model turns
+=== 07:40:38 done pass-3

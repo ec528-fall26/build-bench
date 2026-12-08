@@ -19,13 +19,13 @@ Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
 Name: zstandard
 Version: 0.25.0
 Summary: Zstandard bindings for Python
-Home-page: 
-Author: 
+Home-page:
+Author:
 Author-email: Gregory Szorc <gregory.szorc@gmail.com>
-License: 
+License:
 Location: /home/ubuntu/.local/lib/python3.12/site-packages
-Requires: 
-Required-by: 
+Requires:
+Required-by:
 enabled
 interpreter /usr/bin/qemu-x86_64
 flags: POCF

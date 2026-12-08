@@ -1,15 +1,15 @@
-case                pass-1                        pass-2                        pass-3                        
-rcran               OK 112s model t=5             OK 110s model t=4             OK 107s model t=4             
-libunwind           OK 196s recipe t=0            OK 194s recipe t=0            OK 193s recipe t=0            
-rust-subversion     OK 262s model t=12            OK 247s model t=12            OK 249s model t=14            
-html-xml-utils *    OK 117s recipe t=0            OK 112s recipe t=0            OK 111s recipe t=0            
-ectrans             OK 217s recipe t=0            OK 209s recipe t=0            OK 211s recipe t=0            
-pybigwig            OK 605s model t=5             OK 587s model t=5             OK 599s model t=5             
-libmceliece         OK 99s recipe t=0             OK 97s recipe t=0             OK 98s recipe t=0             
-libbpp-core         OK 2255s recipe t=0           OK 2182s recipe t=0           OK 2189s recipe t=0           
-libbpp-qt           OK 795s recipe t=0            OK 788s recipe t=0            OK 784s recipe t=0            
-python-intbitset    OK 971s recipe t=0            OK 972s recipe t=0            OK 1011s recipe t=0           
-libevtx             OK 2515s model t=2            OK 2512s model t=2            OK 2547s model t=3            
+case                pass-1                        pass-2                        pass-3
+rcran               OK 112s model t=5             OK 110s model t=4             OK 107s model t=4
+libunwind           OK 196s recipe t=0            OK 194s recipe t=0            OK 193s recipe t=0
+rust-subversion     OK 262s model t=12            OK 247s model t=12            OK 249s model t=14
+html-xml-utils *    OK 117s recipe t=0            OK 112s recipe t=0            OK 111s recipe t=0
+ectrans             OK 217s recipe t=0            OK 209s recipe t=0            OK 211s recipe t=0
+pybigwig            OK 605s model t=5             OK 587s model t=5             OK 599s model t=5
+libmceliece         OK 99s recipe t=0             OK 97s recipe t=0             OK 98s recipe t=0
+libbpp-core         OK 2255s recipe t=0           OK 2182s recipe t=0           OK 2189s recipe t=0
+libbpp-qt           OK 795s recipe t=0            OK 788s recipe t=0            OK 784s recipe t=0
+python-intbitset    OK 971s recipe t=0            OK 972s recipe t=0            OK 1011s recipe t=0
+libevtx             OK 2515s model t=2            OK 2512s model t=2            OK 2547s model t=3
 
 pass-1: 10/10 repaired (excluding html-xml-utils*): 6 by a recipe the controller applied before any model turn, 4 by the model, 0 by the model plus a baseline recipe; html-xml-utils passed
 pass-2: 10/10 repaired (excluding html-xml-utils*): 6 by a recipe the controller applied before any model turn, 4 by the model, 0 by the model plus a baseline recipe; html-xml-utils passed

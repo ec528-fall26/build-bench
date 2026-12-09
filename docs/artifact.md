@@ -12,7 +12,7 @@ that fail on another CPU architecture, without running the target build.
 
 | # | Claim | Reproducible here? | Evidence |
 | --- | --- | --- | --- |
-| C1 | On the 11 local validator cases, rc.9 repaired **10 of 10** in each of **three** passes (30/30). html-xml-utils also passed every time but is not counted, because its unmodified source already builds. | Yes: E2 | `docs/evidence/final-demo/rc9-three-passes.{txt,json}` |
+| C1 | On the 11 local validator cases, rc.9 repaired **10 of 10** in each of **three** passes (30/30). html-xml-utils also passed every time but is not counted, because its unmodified source already builds. | Yes: E2 | `docs/evidence/final-demo/rc9-three-passes.{txt,json}` (5 Dec); `docs/evidence/final-demo/rc9-fresh-reproduction.{txt,json}` (fresh instance, 7–8 Dec) |
 | C2 | The agent's unit tests pass. | Yes: E1 | test output |
 | R1 | Official final evaluation: **122 of 200** cases (61%), 254/482 weighted points, **7th** overall. | No: organizer-run, hidden cases | `docs/evidence/buildbench-my-final-report.json` (evaluation `FE-20261114T141758Z-f20a9076`) |
 | R2 | Development Validation (111 public cases): rc.5 **53**, rc.9 **60**. | No: organizer service | runs `DV-20261109T183008Z-c9781158`, `DV-20261113T210251Z-5fbd0b47` |
@@ -20,7 +20,7 @@ that fail on another CPU architecture, without running the target build.
 Baseline for comparison: in Demo 3, the earlier 0.3.2 agent repaired 4, 3 and 3 of
 the same 11 cases. That agent is kept on this branch as
 `buildbench-starter-kit-0.1.0-rc.5/agents/full-agent-v032/` (`--agent full-agent-v032`).
-Its results and run guide are in `docs/design-document.md` (the Demo 3 design document).
+Its results and run guide are in the [Demo 3 archive](design-document.md#demo-3-archive) section of `docs/design-document.md`.
 
 ## Setup
 
@@ -341,12 +341,10 @@ patch identity was not independently checked in this reproduction.
   because they depend on an external evidence export referenced through a
   developer-specific absolute path. All other discovered tests pass when
   the organizer-log evidence directory is configured as described above.
-
 - **Fresh-instance verification.** Setup, frozen validator checks,
   all ten development manifest checks, extraction of all 200 organizer
   logs, QEMU registration, and E1 were verified on a fresh Ubuntu 24.04
   ARM64 instance.
-
 - **E2 fresh-instance verification.** All three passes reproduced
   the original 10/10 countable repair result, with zero builds inside
   the repair loop. Runtime and model interaction counts may vary
